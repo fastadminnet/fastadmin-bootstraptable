@@ -2837,7 +2837,7 @@
 
     BootstrapTable.prototype.toggleAllColumns = function (visible) {
         $.each(this.columns, function (i, column) {
-            this.columns[i].visible = visible;
+            column.visible = visible;
         });
 
         this.initHeader();
@@ -2845,7 +2845,8 @@
         this.initPagination();
         this.initBody();
         if (this.options.showColumns) {
-            var $items = this.$toolbar.find('.keep-open input').prop('disabled', false);
+            var $items = this.$toolbar.find('.keep-open input')
+                .prop('checked', visible).prop('disabled', false);
 
             if ($items.filter(':checked').length <= this.options.minimumCountColumns) {
                 $items.filter(':checked').prop('disabled', true);
